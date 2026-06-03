@@ -4,16 +4,18 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
 
   modules: [
-    '@nuxt/content',
-    '@nuxt/eslint',
+    '@nuxt/a11y',
     '@nuxt/icon',
     '@nuxt/image',
-    '@nuxt/scripts',
+    '@nuxt/eslint',
+    '@nuxtjs/color-mode',
+    '@vueuse/nuxt',
+    '@nuxt/fonts',
+    '@pinia/nuxt',
+    '@nuxtjs/i18n',
+    '@nuxtjs/seo',
     '@nuxt/test-utils',
-    '@nuxt/typescript-runtime',
-    '@nuxt/typescript-build',
-    '@nuxt/http',
-    '@nuxt/hints',
-    '@nuxt/fonts'
+    '@nuxt/scripts',
+    '@nuxt/hints'
   ]
 })
