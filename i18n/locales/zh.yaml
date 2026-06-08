@@ -1,0 +1,23 @@
+app:
+  eyebrow: Nuxt 偏好设置
+  title: 语言与主题
+  currentTheme: 当前主题
+  description: 使用 violet 作为主色，明亮模式保持干净通透，暗色模式降低背景亮度并提高主色可读性。
+controls:
+  label: 偏好设置
+  useLightTheme: 切换到明亮主题
+  useDarkTheme: 切换到暗色主题
+  useChinese: 切换到中文
+  useEnglish: 切换到英文
+swatches:
+  soft: 柔和
+  primary: 主色
+  surface: 表面
+theme:
+  light: 明亮
+  dark: 暗色
+tokens:
+  background: 背景
+  card: 卡片
+  primary: 主色
+  text: 文字

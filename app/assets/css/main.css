@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+/* AI modified: bind Tailwind dark utilities to Nuxt Color Mode's `.dark` class. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* AI modified: expand semantic color tokens while keeping existing app-* utilities stable. */
+@theme inline {
+  --color-background: var(--theme-background);
+  --color-foreground: var(--theme-foreground);
+  --color-card: var(--theme-card);
+  --color-card-foreground: var(--theme-card-foreground);
+  --color-popover: var(--theme-popover);
+  --color-popover-foreground: var(--theme-popover-foreground);
+  --color-border: var(--theme-border);
+  --color-input: var(--theme-input);
+  --color-ring: var(--theme-ring);
+
+  --color-primary: var(--theme-primary);
+  --color-primary-foreground: var(--theme-primary-foreground);
+  --color-primary-soft: var(--theme-primary-soft);
+  --color-primary-muted: var(--theme-primary-muted);
+  --color-primary-border: var(--theme-primary-border);
+  --color-primary-strong: var(--theme-primary-strong);
+  --color-primary-50: var(--theme-primary-50);
+  --color-primary-100: var(--theme-primary-100);
+  --color-primary-200: var(--theme-primary-200);
+  --color-primary-300: var(--theme-primary-300);
+  --color-primary-400: var(--theme-primary-400);
+  --color-primary-500: var(--theme-primary-500);
+  --color-primary-600: var(--theme-primary-600);
+  --color-primary-700: var(--theme-primary-700);
+  --color-primary-800: var(--theme-primary-800);
+  --color-primary-900: var(--theme-primary-900);
+  --color-primary-950: var(--theme-primary-950);
+
+  --color-secondary: var(--theme-secondary);
+  --color-secondary-foreground: var(--theme-secondary-foreground);
+  --color-secondary-soft: var(--theme-secondary-soft);
+  --color-secondary-muted: var(--theme-secondary-muted);
+  --color-secondary-border: var(--theme-secondary-border);
+  --color-secondary-strong: var(--theme-secondary-strong);
+  --color-secondary-50: var(--theme-secondary-50);
+  --color-secondary-100: var(--theme-secondary-100);
+  --color-secondary-200: var(--theme-secondary-200);
+  --color-secondary-300: var(--theme-secondary-300);
+  --color-secondary-400: var(--theme-secondary-400);
+  --color-secondary-500: var(--theme-secondary-500);
+  --color-secondary-600: var(--theme-secondary-600);
+  --color-secondary-700: var(--theme-secondary-700);
+  --color-secondary-800: var(--theme-secondary-800);
+  --color-secondary-900: var(--theme-secondary-900);
+  --color-secondary-950: var(--theme-secondary-950);
+
+  --color-muted: var(--theme-muted);
+  --color-muted-foreground: var(--theme-muted-foreground);
+  --color-muted-soft: var(--theme-muted-soft);
+  --color-muted-border: var(--theme-muted-border);
+  --color-muted-strong: var(--theme-muted-strong);
+  --color-muted-50: var(--theme-muted-50);
+  --color-muted-100: var(--theme-muted-100);
+  --color-muted-200: var(--theme-muted-200);
+  --color-muted-300: var(--theme-muted-300);
+  --color-muted-400: var(--theme-muted-400);
+  --color-muted-500: var(--theme-muted-500);
+  --color-muted-600: var(--theme-muted-600);
+  --color-muted-700: var(--theme-muted-700);
+  --color-muted-800: var(--theme-muted-800);
+  --color-muted-900: var(--theme-muted-900);
+  --color-muted-950: var(--theme-muted-950);
+
+  --color-accent: var(--theme-accent);
+  --color-accent-foreground: var(--theme-accent-foreground);
+  --color-accent-soft: var(--theme-accent-soft);
+  --color-accent-muted: var(--theme-accent-muted);
+  --color-accent-border: var(--theme-accent-border);
+  --color-accent-strong: var(--theme-accent-strong);
+  --color-accent-50: var(--theme-accent-50);
+  --color-accent-100: var(--theme-accent-100);
+  --color-accent-200: var(--theme-accent-200);
+  --color-accent-300: var(--theme-accent-300);
+  --color-accent-400: var(--theme-accent-400);
+  --color-accent-500: var(--theme-accent-500);
+  --color-accent-600: var(--theme-accent-600);
+  --color-accent-700: var(--theme-accent-700);
+  --color-accent-800: var(--theme-accent-800);
+  --color-accent-900: var(--theme-accent-900);
+  --color-accent-950: var(--theme-accent-950);
+
+  --color-destructive: var(--theme-destructive);
+  --color-destructive-foreground: var(--theme-destructive-foreground);
+  --color-destructive-soft: var(--theme-destructive-soft);
+  --color-destructive-muted: var(--theme-destructive-muted);
+  --color-destructive-border: var(--theme-destructive-border);
+  --color-destructive-strong: var(--theme-destructive-strong);
+  --color-destructive-50: var(--theme-destructive-50);
+  --color-destructive-100: var(--theme-destructive-100);
+  --color-destructive-200: var(--theme-destructive-200);
+  --color-destructive-300: var(--theme-destructive-300);
+  --color-destructive-400: var(--theme-destructive-400);
+  --color-destructive-500: var(--theme-destructive-500);
+  --color-destructive-600: var(--theme-destructive-600);
+  --color-destructive-700: var(--theme-destructive-700);
+  --color-destructive-800: var(--theme-destructive-800);
+  --color-destructive-900: var(--theme-destructive-900);
+  --color-destructive-950: var(--theme-destructive-950);
+
+  --color-app-bg: var(--theme-background);
+  --color-app-surface: var(--theme-card);
+  --color-app-surface-muted: var(--theme-muted);
+  --color-app-border: var(--theme-border);
+  --color-app-text: var(--theme-foreground);
+  --color-app-muted: var(--theme-muted-foreground);
+  --color-app-primary: var(--theme-primary);
+  --color-app-primary-strong: var(--theme-primary-strong);
+  --color-app-primary-soft: var(--theme-primary-soft);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+
+    --theme-primary-50: oklch(97.7% 0.014 308);
+    --theme-primary-100: oklch(94.8% 0.033 307);
+    --theme-primary-200: oklch(90.1% 0.062 306);
+    --theme-primary-300: oklch(82.8% 0.112 304);
+    --theme-primary-400: oklch(72.1% 0.182 303);
+    --theme-primary-500: oklch(62.7% 0.235 301);
+    --theme-primary-600: oklch(54.1% 0.245 293);
+    --theme-primary-700: oklch(45.7% 0.221 293);
+    --theme-primary-800: oklch(38.6% 0.186 294);
+    --theme-primary-900: oklch(32.5% 0.148 295);
+    --theme-primary-950: oklch(22.2% 0.106 296);
+
+    --theme-secondary-50: oklch(98.4% 0.018 205);
+    --theme-secondary-100: oklch(95.8% 0.047 205);
+    --theme-secondary-200: oklch(91.5% 0.084 205);
+    --theme-secondary-300: oklch(85.8% 0.127 204);
+    --theme-secondary-400: oklch(77.4% 0.151 202);
+    --theme-secondary-500: oklch(69.2% 0.139 201);
+    --theme-secondary-600: oklch(59.1% 0.121 202);
+    --theme-secondary-700: oklch(49.7% 0.099 204);
+    --theme-secondary-800: oklch(42.8% 0.079 207);
+    --theme-secondary-900: oklch(36.9% 0.063 209);
+    --theme-secondary-950: oklch(25.2% 0.046 212);
+
+    --theme-muted-50: oklch(98.4% 0.003 247);
+    --theme-muted-100: oklch(96.6% 0.006 247);
+    --theme-muted-200: oklch(92.9% 0.013 250);
+    --theme-muted-300: oklch(86.8% 0.022 252);
+    --theme-muted-400: oklch(70.5% 0.04 256);
+    --theme-muted-500: oklch(55.4% 0.046 257);
+    --theme-muted-600: oklch(44.6% 0.043 257);
+    --theme-muted-700: oklch(37.2% 0.044 257);
+    --theme-muted-800: oklch(27.9% 0.041 260);
+    --theme-muted-900: oklch(20.8% 0.042 266);
+    --theme-muted-950: oklch(12.9% 0.042 265);
+
+    --theme-accent-50: oklch(98.7% 0.021 95);
+    --theme-accent-100: oklch(96.2% 0.059 95);
+    --theme-accent-200: oklch(92.5% 0.118 95);
+    --theme-accent-300: oklch(87.9% 0.168 91);
+    --theme-accent-400: oklch(82.8% 0.188 84);
+    --theme-accent-500: oklch(76.9% 0.188 70);
+    --theme-accent-600: oklch(66.5% 0.178 58);
+    --theme-accent-700: oklch(55.5% 0.162 49);
+    --theme-accent-800: oklch(47.2% 0.137 46);
+    --theme-accent-900: oklch(41.3% 0.112 46);
+    --theme-accent-950: oklch(27.8% 0.077 46);
+
+    --theme-destructive-50: oklch(97.1% 0.013 17);
+    --theme-destructive-100: oklch(93.6% 0.032 18);
+    --theme-destructive-200: oklch(88.5% 0.062 18);
+    --theme-destructive-300: oklch(80.8% 0.114 20);
+    --theme-destructive-400: oklch(70.4% 0.191 22);
+    --theme-destructive-500: oklch(63.7% 0.237 25);
+    --theme-destructive-600: oklch(57.7% 0.245 27);
+    --theme-destructive-700: oklch(50.5% 0.213 28);
+    --theme-destructive-800: oklch(44.4% 0.177 27);
+    --theme-destructive-900: oklch(39.6% 0.141 26);
+    --theme-destructive-950: oklch(25.8% 0.092 26);
+
+    --theme-background: oklch(98.2% 0.008 286);
+    --theme-foreground: oklch(20.8% 0.042 266);
+    --theme-card: oklch(99.3% 0.003 286);
+    --theme-card-foreground: var(--theme-foreground);
+    --theme-popover: oklch(100% 0 0);
+    --theme-popover-foreground: var(--theme-foreground);
+    --theme-border: oklch(89.4% 0.018 252);
+    --theme-input: oklch(92.9% 0.013 250);
+    --theme-ring: var(--theme-primary-500);
+
+    --theme-primary: var(--theme-primary-600);
+    --theme-primary-foreground: oklch(98.8% 0.004 286);
+    --theme-primary-soft: var(--theme-primary-100);
+    --theme-primary-muted: var(--theme-primary-200);
+    --theme-primary-border: var(--theme-primary-300);
+    --theme-primary-strong: var(--theme-primary-700);
+
+    --theme-secondary: var(--theme-secondary-600);
+    --theme-secondary-foreground: oklch(98.5% 0.011 205);
+    --theme-secondary-soft: var(--theme-secondary-100);
+    --theme-secondary-muted: var(--theme-secondary-200);
+    --theme-secondary-border: var(--theme-secondary-300);
+    --theme-secondary-strong: var(--theme-secondary-700);
+
+    --theme-muted: var(--theme-muted-100);
+    --theme-muted-foreground: var(--theme-muted-600);
+    --theme-muted-soft: var(--theme-muted-50);
+    --theme-muted-border: var(--theme-muted-200);
+    --theme-muted-strong: var(--theme-muted-700);
+
+    --theme-accent: var(--theme-accent-500);
+    --theme-accent-foreground: oklch(21.5% 0.048 46);
+    --theme-accent-soft: var(--theme-accent-100);
+    --theme-accent-muted: var(--theme-accent-200);
+    --theme-accent-border: var(--theme-accent-300);
+    --theme-accent-strong: var(--theme-accent-700);
+
+    --theme-destructive: var(--theme-destructive-600);
+    --theme-destructive-foreground: oklch(98.8% 0.004 286);
+    --theme-destructive-soft: var(--theme-destructive-100);
+    --theme-destructive-muted: var(--theme-destructive-200);
+    --theme-destructive-border: var(--theme-destructive-300);
+    --theme-destructive-strong: var(--theme-destructive-700);
+  }
+
+  .dark {
+    color-scheme: dark;
+    --theme-background: oklch(15.6% 0.019 260);
+    --theme-foreground: oklch(94.6% 0.014 254);
+    --theme-card: oklch(20.8% 0.024 260);
+    --theme-card-foreground: var(--theme-foreground);
+    --theme-popover: oklch(18.7% 0.022 260);
+    --theme-popover-foreground: var(--theme-foreground);
+    --theme-border: oklch(33.7% 0.035 257);
+    --theme-input: oklch(28.1% 0.032 258);
+    --theme-ring: var(--theme-primary-400);
+
+    --theme-primary: var(--theme-primary-400);
+    --theme-primary-foreground: oklch(22.2% 0.106 296);
+    --theme-primary-soft: oklch(26.4% 0.086 294);
+    --theme-primary-muted: oklch(32.5% 0.112 294);
+    --theme-primary-border: oklch(44.2% 0.163 294);
+    --theme-primary-strong: var(--theme-primary-300);
+
+    --theme-secondary: var(--theme-secondary-400);
+    --theme-secondary-foreground: oklch(22.5% 0.046 212);
+    --theme-secondary-soft: oklch(25.1% 0.05 210);
+    --theme-secondary-muted: oklch(31.8% 0.064 207);
+    --theme-secondary-border: oklch(42.8% 0.079 207);
+    --theme-secondary-strong: var(--theme-secondary-300);
+
+    --theme-muted: oklch(25.3% 0.03 257);
+    --theme-muted-foreground: var(--theme-muted-300);
+    --theme-muted-soft: oklch(20.8% 0.024 260);
+    --theme-muted-border: oklch(33.7% 0.035 257);
+    --theme-muted-strong: var(--theme-muted-200);
+
+    --theme-accent: var(--theme-accent-400);
+    --theme-accent-foreground: oklch(21.5% 0.048 46);
+    --theme-accent-soft: oklch(25.6% 0.052 54);
+    --theme-accent-muted: oklch(33.8% 0.079 55);
+    --theme-accent-border: oklch(47.2% 0.137 46);
+    --theme-accent-strong: var(--theme-accent-300);
+
+    --theme-destructive: var(--theme-destructive-400);
+    --theme-destructive-foreground: oklch(25.8% 0.092 26);
+    --theme-destructive-soft: oklch(25.7% 0.066 25);
+    --theme-destructive-muted: oklch(33.8% 0.094 26);
+    --theme-destructive-border: oklch(44.4% 0.177 27);
+    --theme-destructive-strong: var(--theme-destructive-300);
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--theme-background);
+    color: var(--theme-foreground);
+  }
+}

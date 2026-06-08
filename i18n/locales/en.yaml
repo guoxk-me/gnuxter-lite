@@ -1,0 +1,23 @@
+app:
+  eyebrow: Nuxt Preferences
+  title: Language and Theme
+  currentTheme: Current theme
+  description: Violet stays as the primary color, with a clean light mode and a lower-glare dark mode for stronger contrast.
+controls:
+  label: Preferences
+  useLightTheme: Switch to light theme
+  useDarkTheme: Switch to dark theme
+  useChinese: Switch to Chinese
+  useEnglish: Switch to English
+swatches:
+  soft: Soft
+  primary: Primary
+  surface: Surface
+theme:
+  light: Light
+  dark: Dark
+tokens:
+  background: Background
+  card: Card
+  primary: Primary
+  text: Text
