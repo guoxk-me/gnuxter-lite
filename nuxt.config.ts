@@ -5,6 +5,12 @@ const siteName = process.env.NUXT_PUBLIC_SITE_NAME || 'gnuxter-lite'
 const description = '轻量、克制的 Nuxt 4 起始模板'
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
+  // AI modified: the unit and SSR suites run in Node and share its type-checking project.
+  typescript: {
+    nodeTsConfig: {
+      include: ['../test/unit/**/*.ts', '../test/e2e/**/*.ts'],
+    },
+  },
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
   },
@@ -43,8 +49,11 @@ export default defineNuxtConfig({
     defaultLocale: 'zh-CN',
   },
   robots: {
-    // AI modified: exclude the demo endpoints while keeping Nuxt module assets crawlable.
-    disallow: ['/api/health', '/api/pageview', '/hi/'],
+    disallow: ['/api/health', '/api/pageview'],
+  },
+  seo: {
+    // AI modified: visitor names that differ in case identify different greetings.
+    canonicalLowercase: false,
   },
   sitemap: {
     zeroRuntime: true,
@@ -65,15 +74,16 @@ export default defineNuxtConfig({
       short_name: siteName,
       description,
       lang: 'zh-CN',
-      start_url: '/',
+      // AI modified: resolve launch and icon URLs relative to the installed manifest.
+      start_url: './',
       display: 'standalone',
       theme_color: '#fcfcfd',
       background_color: '#fcfcfd',
       icons: [
-        { src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' },
-        { src: '/pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+        { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+        { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
         {
-          src: '/pwa-maskable-512x512.png',
+          src: 'pwa-maskable-512x512.png',
           sizes: '512x512',
           type: 'image/png',
           purpose: 'maskable',
@@ -90,14 +100,19 @@ export default defineNuxtConfig({
           urlPattern: ({ sameOrigin, url, request }) => {
             if (!sameOrigin || request.mode !== 'navigate')
               return false
-            if (url.pathname.startsWith('/hi/'))
+            // AI modified: match routes relative to the deployed worker's directory.
+            const scopePath = new URL('.', globalThis.location.href).pathname
+            if (!url.pathname.startsWith(scopePath))
+              return false
+            const pagePath = url.pathname.slice(scopePath.length)
+            if (pagePath.startsWith('hi/'))
               return true
-            return !/^\/(?:api|_og|_nuxt|_ipx|_i18n|_fonts)(?:\/|$)/.test(url.pathname)
-              && !/\.(?:txt|xml|json|webmanifest|js|css|png|ico|woff2?)$/i.test(url.pathname)
+            return !/^(?:api|_og|_nuxt|_ipx|_i18n|_fonts)(?:\/|$)/.test(pagePath)
+              && !/\.(?:txt|xml|json|webmanifest|js|css|png|ico|woff2?)$/i.test(pagePath)
           },
           handler: 'NetworkOnly',
           options: {
-            precacheFallback: { fallbackURL: '/offline.htm' },
+            precacheFallback: { fallbackURL: 'offline.htm' },
           },
         },
       ],
@@ -106,6 +121,8 @@ export default defineNuxtConfig({
     devOptions: { enabled: false },
   },
   routeRules: {
+    // AI modified: preview crawlers need the HTML even when search indexing is disabled.
+    '/hi/**': { robots: 'noindex, follow' },
     '/**': {
       headers: {
         'X-Content-Type-Options': 'nosniff',
@@ -126,6 +143,8 @@ export default defineNuxtConfig({
         name: 'Noto Sans SC',
         src: 'https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sc@5.2.5/files/noto-sans-sc-chinese-simplified-400-normal.woff2',
         global: true,
+        // AI modified: only the server-side share image uses this font.
+        preload: false,
         weights: [400],
         styles: ['normal'],
       },

@@ -108,9 +108,11 @@ pnpm dev
 - `NUXT_APP_SECRET`：生产环境使用稳定、保密的签名密钥（至少 32 字符），可通过 `npx nuxt-og-image generate-secret` 生成。
 - `NUXT_PUBLIC_UMAMI_WEBSITE_ID`：配置后，客户端在 Nuxt 就绪时加载 Umami。自托管时用 `NUXT_PUBLIC_UMAMI_SCRIPT_URL` 指向脚本，按需用 `NUXT_PUBLIC_UMAMI_HOST_URL` 指向统计服务。默认不加载统计脚本。
 
-部署前在构建和运行环境中设置相同的站点公网地址，供静态 sitemap、AI 目录和链接预览使用。可通过 `/robots.txt`、`/sitemap.xml`、`/llms.txt` 和 `/api/health` 检查部署。抓取规则排除了 `/hi/`、`/api/health` 和 `/api/pageview`。新增业务 API 时可在 `nuxt.config.ts` 的 `robots.disallow` 中补充规则。动态分享图需要 Nitro 服务端和对应平台的 Takumi 原生绑定。
+部署前在构建和运行环境中设置相同的站点公网地址，供静态 sitemap、AI 目录和链接预览使用。可通过 `/robots.txt`、`/sitemap.xml`、`/llms.txt` 和 `/api/health` 检查部署。问候页允许读取分享卡片，通过 `noindex` 排除搜索收录。抓取规则排除了 `/api/health` 和 `/api/pageview`。新增业务 API 时可在 `nuxt.config.ts` 的 `robots.disallow` 中补充规则。动态分享图需要 Nitro 服务端和对应平台的 Takumi 原生绑定。
 
 PWA 通过 HTTPS 或 localhost 上的**生产构建**验证。首次在线打开后，浏览器缓存前端静态资源，离线打开首页或问候页会显示重连页，恢复网络后可返回原地址。支持安装的浏览器会在底部导航显示安装按钮。访问统计与 OG 图片需要网络。
+
+部署在子目录时，在构建和运行环境中设置相同的 `NUXT_APP_BASE_URL`，例如 `/starter/`。生成的 PWA 从该目录启动，并使用该目录内的离线页。
 
 ## 模板自定义建议
 
@@ -126,6 +128,8 @@ PWA 通过 HTTPS 或 localhost 上的**生产构建**验证。首次在线打开
 - **调整主题色**：在 `app/assets/css/main.css` 中修改 `--theme-*` 变量即可同步更新明暗主题。
 - **扩展多语言**：在 `i18n/locales/` 新增 YAML 文件，并在 `nuxt.config.ts` 的 `i18n.locales` 中注册。
 - **替换首页示例**：从 `app/pages/index.vue` 开始。移除名字和计数示例时，可一并清理问候页、名字 store、`InputEntry`、`PageView`、计数 composable、API 及其共享类型与工具。
+
+模板的设计取舍和各阶段验收标准见[实施计划归档](docs/plans/README.md)。
 
 ## 许可证
 

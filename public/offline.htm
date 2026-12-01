@@ -10,7 +10,6 @@
     @media (prefers-color-scheme: dark) { :root { color-scheme: dark; background: #0e0e11; color: #ededf0; --muted: #a1a1aa; --line: #41414a; } }
     body { min-height: 100dvh; display: grid; place-content: center; margin: 0; text-align: center; }
     main { padding: 24px; }
-    img { border-radius: 14px; }
     p { color: var(--muted); }
     h1 { font-size: 24px; }
     a { display: inline-block; margin-top: 8px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 8px; color: inherit; text-decoration: none; }
@@ -18,7 +17,12 @@
   </style>
 </head>
 <body><main>
-  <img src="/icon.png" width="48" height="48" alt="">
+  <!-- AI modified: keep the icon available at the original offline navigation URL. -->
+  <svg aria-hidden="true" width="48" height="48" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <rect x="1" y="1" width="62" height="62" rx="16" fill="#201d30" stroke="#51465f" />
+    <path d="M12 29 51 14 39 49 29 38 23 44 22 34Z" fill="#f4f4f6" />
+    <path d="m22 34 23-16-16 20-6 6Z" fill="#a78bfa" />
+  </svg>
   <h1>当前处于离线状态</h1>
   <p>连接网络后即可继续访问。</p>
   <a href="">重新连接</a>

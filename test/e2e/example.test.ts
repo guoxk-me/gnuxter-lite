@@ -4,9 +4,12 @@ import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import { describe, expect, it } from 'vitest'
 
 describe('starter SSR', async () => {
+  // AI modified: render a known test brand regardless of the developer's site settings.
+  const siteName = 'SSR test site'
   await setup({
+    env: { NUXT_PUBLIC_SITE_NAME: siteName },
     nuxtConfig: {
-      site: { url: 'https://gnuxter.example.org' },
+      site: { url: 'https://gnuxter.example.org', name: siteName },
       runtimeConfig: {
         appSecret: randomBytes(32).toString('hex'),
       },
@@ -15,10 +18,23 @@ describe('starter SSR', async () => {
 
   it('serves the homepage and dynamic greeting on a direct visit', async () => {
     const home = await $fetch<string>('/')
-    expect(home).toContain('gnuxter-lite')
+    expect(home).toContain(`>${siteName}</h1>`)
     expect(home).toContain('placeholder="你的名字是？"')
     expect(home).toContain('次访问')
     expect(await $fetch<string>('/hi/nuxt')).toContain('你好，nuxt')
+  })
+
+  // AI modified: copied paths must retain the input name when opened as a fresh SSR request.
+  it.each([
+    ['/hi/%3F', '?'],
+    ['/hi/Ada%3FLovelace?ref=demo', 'Ada?Lovelace'],
+    ['/hi/25%25', '25%'],
+    ['/hi/X%252FY', 'X%2FY'],
+    ['/hi/A%2FB', 'A/B'],
+    ['/hi/%E5%B0%8F%E6%9E%97', '小林'],
+  ])('restores the visitor name on a direct visit to %s', async (path, name) => {
+    const page = await $fetch<string>(path)
+    expect(page).toContain(`>你好，${name}</h1>`)
   })
 
   it('serves discovery metadata, a manifest and signed PNG previews', async () => {
@@ -46,14 +62,38 @@ describe('starter SSR', async () => {
       expect(Array.from(bytes.slice(0, 8))).toEqual([137, 80, 78, 71, 13, 10, 26, 10])
     }
     const robots = await $fetch<string>('/robots.txt')
-    // AI modified: verify the business routes are excluded and Nuxt assets stay crawlable.
+    // AI modified: crawlers must be able to read the share card on a noindex greeting.
     const rules = robots.split(/\r?\n/)
-    expect(rules).toEqual(expect.arrayContaining(['Disallow: /api/health', 'Disallow: /api/pageview', 'Disallow: /hi/']))
+    expect(rules).toEqual(expect.arrayContaining(['Disallow: /api/health', 'Disallow: /api/pageview']))
+    expect(robots).not.toMatch(/^Disallow:\s*\/hi(?:\/|$)/m)
     expect(rules).not.toContain('Disallow: /api/')
     const sitemap = await $fetch<string>('/sitemap.xml')
     expect(sitemap).toMatch(/<loc>https?:\/\/[^<]+\/<\/loc>/)
     expect(sitemap).not.toContain('/hi/')
     expect((await fetch('/llms.txt')).status).toBe(200)
+  })
+
+  it('preserves distinct share URLs and excludes greetings from search indexing', async () => {
+    for (const name of ['Ada', 'ada']) {
+      const response = await fetch(`/hi/${name}`)
+      expect(response.headers.get('x-robots-tag')).toContain('noindex')
+      const html = await response.text()
+      const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]
+      const ogUrl = html.match(/<meta property="og:url" content="([^"]+)"/)?.[1]
+      expect(canonical).toBeTruthy()
+      expect(new URL(canonical!).pathname).toBe(`/hi/${name}`)
+      expect(ogUrl).toBe(canonical)
+    }
+  })
+
+  it('keeps install links within the directory that serves the manifest', async () => {
+    const manifest = await $fetch<{ start_url: string, icons: { src: string }[] }>('/manifest.webmanifest')
+    // AI modified: resolve the emitted links as an installing browser would on a project site.
+    const manifestUrl = new URL('https://example.org/starter/manifest.webmanifest')
+    expect(new URL(manifest.start_url, manifestUrl).pathname).toBe('/starter/')
+    expect(manifest.icons.length).toBeGreaterThan(0)
+    for (const icon of manifest.icons)
+      expect(new URL(icon.src, manifestUrl).pathname).toMatch(/^\/starter\/[^/]+\.png$/)
   })
 
   it('reports process health without caching', async () => {

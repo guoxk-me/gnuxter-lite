@@ -24,7 +24,14 @@ function getInitial(value: string) {
 
 const initial = computed(() => getInitial(name.value))
 const badgeIndex = computed(() => String(Math.max(1, user.recentNames.length)).padStart(2, '0'))
-const shareDisplayUrl = computed(() => `${$starterInfo.domain}/hi/${name.value}`)
+// AI modified: show and copy the same encoded URL, including the deployment base and browser fragment.
+const requestUrl = useRequestURL()
+const shareUrl = shallowRef(requestUrl.pathname + requestUrl.search)
+onMounted(() => {
+  watch(() => route.fullPath, () => {
+    shareUrl.value = window.location.href
+  }, { immediate: true })
+})
 
 watch(name, (current) => {
   user.setNewName(current)
@@ -45,18 +52,18 @@ defineOgImage('SiteCard', {
 
 function switchVisitor() {
   if (canSwitch.value)
-    return navigateTo(`/hi/${encodeURIComponent(nextVisitorName.value)}`)
+    return navigateTo(getGreetingRoute(nextVisitorName.value))
 }
 
 async function shareGreeting() {
   try {
     if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(window.location.href)
+      await navigator.clipboard.writeText(shareUrl.value)
     }
     else {
       const previousFocus = document.activeElement
       const field = document.createElement('textarea')
-      field.value = window.location.href
+      field.value = shareUrl.value
       field.readOnly = true
       field.className = 'sr-only'
       document.body.append(field)
@@ -123,7 +130,7 @@ async function shareGreeting() {
         <div class="flex items-center gap-2 rounded-xl border border-border/80 bg-muted/45 p-1.5 pl-3">
           <Icon name="lucide:globe" class="size-3.5 shrink-0 text-muted-foreground/75" aria-hidden="true" />
           <span class="min-w-0 flex-1 truncate font-mono text-xs text-muted-foreground">
-            {{ shareDisplayUrl }}
+            {{ shareUrl }}
           </span>
           <UiButton variant="outline" size="sm" class="h-8 shrink-0 rounded-lg px-2.5 text-xs" :data-agent-confirm="t('hi.copyLink')" @click="shareGreeting">
             <Icon :name="copied ? 'lucide:check' : 'lucide:link'" class="size-3.5" aria-hidden="true" />
@@ -145,7 +152,7 @@ async function shareGreeting() {
           <nav :aria-label="t('hi.history')">
             <ul class="flex flex-wrap gap-1.5">
               <li v-for="previous in user.otherNames" :key="previous" class="min-w-0">
-                <NuxtLink :to="`/hi/${encodeURIComponent(previous)}`" class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-border/80 bg-card/85 py-1 pr-2.5 pl-1 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary-soft/35 hover:text-foreground">
+                <NuxtLink :to="getGreetingRoute(previous)" class="inline-flex max-w-full items-center gap-1.5 rounded-full border border-border/80 bg-card/85 py-1 pr-2.5 pl-1 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary-soft/35 hover:text-foreground">
                   <span aria-hidden="true" class="grid size-5 shrink-0 place-items-center rounded-full bg-primary-soft/75 font-mono text-[10px] font-medium text-primary-strong">
                     {{ getInitial(previous) }}
                   </span>

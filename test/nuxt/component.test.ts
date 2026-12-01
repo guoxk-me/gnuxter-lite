@@ -18,7 +18,8 @@ describe('minimal starter', () => {
     expect(layout.get('main').attributes('id')).toBe('main-content')
     expect(layout.get('main').text()).toBe('Starter page content')
     expect(layout.get('footer a[aria-label="首页"]').attributes('href')).toBe('/')
-    expect(layout.get('footer a[aria-label="GitHub"]').attributes('href')).toBe('https://github.com/guoxk-me/gnuxter-lite')
+    // AI modified: generated projects can point their footer at their own repository.
+    expect(layout.get('footer a[aria-label="GitHub"]').attributes('href')).toBe(useAppConfig().repoUrl)
     expect(layout.findAll('footer button[aria-haspopup="menu"]').map(button => button.attributes('aria-label'))).toEqual(['选择外观', '选择语言'])
     layout.unmount()
   })
@@ -81,6 +82,20 @@ describe('minimal starter', () => {
       toast.dismiss()
       notifications.unmount()
       page.unmount()
+    }
+  })
+
+  it('keeps literal percent escapes when a visitor submits the form', async () => {
+    const form = await mountSuspended(InputEntry)
+    const router = useRouter()
+    try {
+      await form.get('input').setValue('X%2FY')
+      await form.get('form').trigger('submit')
+      await vi.waitFor(() => expect(router.currentRoute.value.fullPath).toBe('/hi/X%252FY'))
+      expect(router.currentRoute.value.params.name).toBe('X%2FY')
+    }
+    finally {
+      form.unmount()
     }
   })
 })

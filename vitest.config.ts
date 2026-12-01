@@ -4,18 +4,19 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   test: {
+    // AI modified: each suite discovers tests grouped into feature subdirectories.
     projects: [
       {
         test: {
           name: 'unit',
-          include: ['test/unit/*.{test,spec}.ts'],
+          include: ['test/unit/**/*.{test,spec}.ts'],
           environment: 'node',
         },
       },
       await defineVitestProject({
         test: {
           name: 'nuxt',
-          include: ['test/nuxt/*.{test,spec}.ts'],
+          include: ['test/nuxt/**/*.{test,spec}.ts'],
           environment: 'nuxt',
           environmentOptions: {
             nuxt: {
@@ -34,7 +35,7 @@ export default defineConfig({
       {
         test: {
           name: 'e2e',
-          include: ['test/e2e/*.{test,spec}.ts'],
+          include: ['test/e2e/**/*.{test,spec}.ts'],
           environment: 'node',
         },
       },

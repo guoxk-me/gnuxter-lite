@@ -13,3 +13,8 @@ export function getVisitorName(input: string): string {
   const visitor = v.safeParse(visitorNameSchema, input)
   return visitor.success ? visitor.output : ''
 }
+
+export function getGreetingRoute(name: string) {
+  // AI modified: give Nuxt a route object so a literal "%2F" stays distinct from a slash.
+  return { path: `/hi/${encodeURIComponent(name)}` }
+}

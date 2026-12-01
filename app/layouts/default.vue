@@ -3,6 +3,8 @@ const { localeProperties, t } = useI18n()
 const route = useRoute()
 const { $starterInfo, $pwa } = useNuxtApp()
 const appConfig = useAppConfig()
+// AI modified: use the mounted app's icon on every route, including nested greetings.
+const iconPath = `${useRuntimeConfig().app.baseURL.replace(/\/$/, '')}/icon.png`
 const colorMode = useColorMode()
 useSeoMeta({
   ogSiteName: $starterInfo.name,
@@ -21,8 +23,8 @@ useHead(() => ({
     ? `${title} · ${$starterInfo.name}`
     : $starterInfo.name,
   link: [
-    { rel: 'icon', type: 'image/png', href: '/icon.png' },
-    { rel: 'apple-touch-icon', href: '/icon.png' },
+    { rel: 'icon', type: 'image/png', href: iconPath },
+    { rel: 'apple-touch-icon', href: iconPath },
   ],
   meta: [
     {

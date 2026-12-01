@@ -6,7 +6,7 @@ const visitorName = computed(() => getVisitorName(name.value))
 
 function greetVisitor() {
   if (visitorName.value)
-    return navigateTo(`/hi/${encodeURIComponent(visitorName.value)}`)
+    return navigateTo(getGreetingRoute(visitorName.value))
 }
 </script>
 
