@@ -5,7 +5,7 @@ Vitesse 风格的轻量级 Nuxt 4 模板。输入名字即可进入专属问候�
 可在 GitHub 上[使用此模板创建仓库](https://github.com/guoxk-me/gnuxter-lite/generate)，也可以直接在本地创建项目：
 
 ```bash
-npx giget@latest gh:guoxk-me/gnuxter-lite my-app
+npx giget@latest gh:guoxk-me/gnuxter-lite#master my-app
 cd my-app
 git init
 ```
