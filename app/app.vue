@@ -1,6 +1,9 @@
 <template>
-  <!-- AI modified: keep the root app aligned with Nuxt's layout and page conventions. -->
+  <NuxtPwaManifest />
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+  <UiToaster />
+  <AgentConfirmation />
+  <PwaPrompt />
 </template>

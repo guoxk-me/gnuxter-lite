@@ -1,23 +1,54 @@
 app:
-  eyebrow: Nuxt 偏好设置
-  title: 语言与主题
-  currentTheme: 当前主题
-  description: 使用 violet 作为主色，明亮模式保持干净通透，暗色模式降低背景亮度并提高主色可读性。
+  description: 轻量、克制的 Nuxt 4 起始模板
+nav:
+  install: 安装应用
+  skipToContent: 跳至正文
+  label: 页面导航
+  home: 首页
 controls:
-  label: 偏好设置
-  useLightTheme: 切换到明亮主题
-  useDarkTheme: 切换到暗色主题
-  useChinese: 切换到中文
-  useEnglish: 切换到英文
-swatches:
-  soft: 柔和
-  primary: 主色
-  surface: 表面
+  theme: 选择外观
+  language: 选择语言
 theme:
+  system: 跟随系统
   light: 明亮
   dark: 暗色
-tokens:
-  background: 背景
-  card: 卡片
-  primary: 主色
-  text: 文字
+intro:
+  name: 你的名字是？
+  go: 出发
+  clear: 清空名字
+pageview:
+  summary: '{count} 次访问'
+  started: '服务启动于{time}'
+  loading: 正在读取访问次数
+  unavailable: 访问统计暂不可用
+hi:
+  badge: '访客名片 · #{index}'
+  shareLabel: 分享链接
+  copyLink: 复制链接
+  copied: 已复制
+  copiedToast: 分享链接已复制
+  copyFailed: 复制失败，请手动复制地址栏链接
+  greeting: '你好，{name}'
+  description: 很高兴在这里见到你。
+  history: 曾用名
+  clearHistory: 清空
+  switchPlaceholder: 换个名字看看？
+  switchAction: 切换
+  back: 返回
+error:
+  notFound: 页面未找到
+  generic: 页面暂时无法显示
+  backHome: 返回首页
+toast:
+  close: 关闭提示
+  loading: 处理中
+pwa:
+  updateTitle: 发现新版本
+  updateDescription: 刷新页面即可应用更新
+  reload: 刷新
+  offlineReady: 离线资源已就绪
+agent:
+  title: 操作确认
+  question: '允许助手执行此操作吗？{action}'
+  allow: 允许
+  cancel: 取消

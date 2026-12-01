@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url'
-import { defineConfig } from 'vitest/config'
 import { defineVitestProject } from '@nuxt/test-utils/config'
+import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   test: {
@@ -21,6 +21,12 @@ export default defineConfig({
             nuxt: {
               rootDir: fileURLToPath(new URL('.', import.meta.url)),
               domEnvironment: 'happy-dom',
+              // Service worker registration needs a browser and a production bundle.
+              overrides: {
+                pwa: {
+                  client: { registerPlugin: false },
+                },
+              },
             },
           },
         },
@@ -34,7 +40,8 @@ export default defineConfig({
       },
     ],
     coverage: {
-      enabled: true,
+      // AI modified: collect coverage only when the dedicated script requests it.
+      enabled: false,
       provider: 'v8',
     },
   },

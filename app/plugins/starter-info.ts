@@ -1,10 +1,11 @@
 export default defineNuxtPlugin(() => {
-  // AI modified: provide a tiny app-wide value to demonstrate Nuxt plugins.
+  const site = useSiteConfig()
+  const address = useRequestURL()
   return {
     provide: {
       starterInfo: {
-        name: 'gnuxter-lite',
-        directory: 'app/plugins',
+        name: site.name || 'gnuxter-lite',
+        domain: new URL(site.url || '', address).host,
       },
     },
   }

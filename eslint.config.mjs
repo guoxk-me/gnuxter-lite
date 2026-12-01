@@ -1,13 +1,11 @@
 // @ts-check
-import withNuxt from './.nuxt/eslint.config.mjs'
 import antfu from '@antfu/eslint-config'
+import withNuxt from './.nuxt/eslint.config.mjs'
 
-export default antfu(
-  {
-    prettier: true,
-    formatters: true,
-    pnpm: true,
+export default withNuxt(
+  antfu({
+    vue: true,
     typescript: true,
-  },
+    stylistic: true,
+  }),
 )
-  .append(withNuxt())
