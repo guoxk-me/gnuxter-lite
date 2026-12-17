@@ -22,12 +22,10 @@ pageview:
   loading: Loading visit count
   unavailable: Visit count unavailable
 hi:
-  badge: 'Visitor pass · #{index}'
-  shareLabel: Share link
   copyLink: Copy link
   copied: Copied
   copiedToast: Share link copied
-  copyFailed: Copy failed. Please copy the URL from the address bar.
+  copyFailed: Copy failed. Please copy the link manually.
   greeting: 'Hi, {name}!'
   description: Good to see you here.
   history: Previous names

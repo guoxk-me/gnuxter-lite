@@ -30,8 +30,8 @@ useHead(() => ({
     {
       name: 'theme-color',
       content: colorMode.value === 'dark'
-        ? '#0e0e11'
-        : '#fcfcfd',
+        ? '#09090b'
+        : '#ffffff',
     },
   ],
   htmlAttrs: { lang: localeProperties.value.language },
@@ -39,9 +39,8 @@ useHead(() => ({
 </script>
 
 <template>
-  <div class="relative isolate flex min-h-dvh flex-col px-6 py-10">
-    <div aria-hidden="true" class="canvas-atmosphere pointer-events-none fixed inset-0 -z-10" />
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:border focus:bg-popover focus:px-3 focus:py-2 focus:text-sm">
+  <div class="flex min-h-dvh flex-col px-6 py-10">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:border focus:bg-popover focus:px-3 focus:py-2 focus:text-sm">
       {{ t('nav.skipToContent') }}
     </a>
     <NuxtRouteAnnouncer />
@@ -49,24 +48,24 @@ useHead(() => ({
       <slot />
     </main>
     <footer class="mt-12 flex flex-col items-center gap-3">
-      <nav :aria-label="t('nav.label')" class="inline-flex items-center gap-0.5 rounded-full border border-border/80 bg-popover/85 p-1 shadow-xs backdrop-blur-md">
+      <nav :aria-label="t('nav.label')" class="inline-flex items-center gap-1">
         <UiTooltip v-slot="{ triggerProps }" :label="t('nav.home')">
-          <NuxtLink v-bind="triggerProps" to="/" class="icon-control" :class="{ 'bg-muted text-foreground': route.path === '/' }" :aria-label="t('nav.home')">
-            <Icon name="lucide:house" aria-hidden="true" />
+          <NuxtLink v-bind="triggerProps" to="/" class="icon-control" :class="{ 'text-foreground': route.path === '/' }" :aria-label="t('nav.home')">
+            <Icon name="lucide:house" class="size-4" aria-hidden="true" />
           </NuxtLink>
         </UiTooltip>
-        <UiSeparator orientation="vertical" class="mx-0.5 h-4" />
+        <UiSeparator orientation="vertical" class="mx-1 h-3.5" />
         <ColorModeSwitch />
         <LanguageSwitch />
         <UiTooltip v-slot="{ triggerProps }" label="GitHub">
           <a v-bind="triggerProps" :href="appConfig.repoUrl" target="_blank" rel="noreferrer" class="icon-control" aria-label="GitHub">
-            <Icon name="lucide:github" aria-hidden="true" />
+            <Icon name="lucide:github" class="size-4" aria-hidden="true" />
           </a>
         </UiTooltip>
         <ClientOnly>
           <UiTooltip v-if="$pwa?.showInstallPrompt" v-slot="{ triggerProps }" :label="t('nav.install')">
             <button v-bind="triggerProps" class="icon-control" :aria-label="t('nav.install')" @click="$pwa.install()">
-              <Icon name="lucide:download" aria-hidden="true" />
+              <Icon name="lucide:download" class="size-4" aria-hidden="true" />
             </button>
           </UiTooltip>
         </ClientOnly>

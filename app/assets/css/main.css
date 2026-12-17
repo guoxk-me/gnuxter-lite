@@ -18,44 +18,65 @@
   --color-primary-foreground: var(--theme-primary-foreground);
   --color-primary-strong: var(--theme-primary-strong);
   --color-primary-soft: var(--theme-primary-soft);
-  --color-ring: var(--theme-primary);
+  --color-ring: var(--theme-ring);
+  --color-card-foreground: var(--theme-card-foreground);
+  --color-popover-foreground: var(--theme-popover-foreground);
+  --color-success: var(--theme-success);
+  --color-warning: var(--theme-warning);
+  --color-accent: var(--theme-primary-soft);
+  --color-accent-foreground: var(--theme-primary-strong);
+  --shadow-popover: var(--theme-shadow-popover);
 }
 
 @layer base {
+  /* AI modified: reserve shadows for floating controls so page content stays flat. */
   :root {
     color-scheme: light;
+    --duration-fast: 140ms;
+    --duration-normal: 180ms;
+    --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
+    --theme-background: oklch(100% 0 0);
+    --theme-foreground: var(--color-zinc-900);
     --theme-card: oklch(100% 0 0);
-    --theme-destructive: oklch(55% 0.21 25);
-    --canvas-glow: rgb(124 58 237 / 4.5%);
-    --theme-background: #fcfcfd;
-    --theme-foreground: oklch(20% 0.012 260);
-    --theme-muted: oklch(96% 0.004 260);
-    --theme-muted-foreground: oklch(50% 0.012 260);
-    --theme-popover: oklch(100% 0 0);
-    --theme-border: oklch(90.5% 0.005 260);
-    --theme-input: oklch(84% 0.008 260);
-    --theme-primary: oklch(54% 0.21 292);
-    --theme-primary-foreground: oklch(99% 0.003 292);
-    --theme-primary-strong: oklch(46% 0.20 292);
-    --theme-primary-soft: oklch(95.5% 0.022 294);
+    --theme-card-foreground: var(--theme-foreground);
+    --theme-popover: var(--theme-card);
+    --theme-popover-foreground: var(--theme-foreground);
+    --theme-muted: var(--color-zinc-100);
+    --theme-muted-foreground: oklch(49% 0.014 286);
+    --theme-border: var(--color-zinc-200);
+    --theme-input: var(--color-zinc-300);
+    --theme-primary: var(--color-violet-600);
+    --theme-primary-foreground: oklch(100% 0 0);
+    --theme-primary-strong: var(--color-violet-700);
+    --theme-primary-soft: var(--color-violet-50);
+    --theme-ring: var(--color-violet-500);
+    --theme-destructive: var(--color-red-600);
+    --theme-success: var(--color-emerald-700);
+    --theme-warning: var(--color-amber-700);
+    --theme-shadow-popover: 0 4px 16px oklch(20% 0.02 286 / 8%);
   }
 
   .dark {
     color-scheme: dark;
-    --theme-card: oklch(17.2% 0.006 260);
-    --theme-destructive: oklch(68% 0.17 24);
-    --canvas-glow: rgb(167 139 250 / 8%);
-    --theme-background: #0e0e11;
-    --theme-foreground: oklch(93% 0.006 260);
-    --theme-muted: oklch(19.5% 0.007 260);
-    --theme-muted-foreground: oklch(62% 0.008 260);
-    --theme-popover: oklch(18.5% 0.007 260);
-    --theme-border: oklch(25.5% 0.008 260);
-    --theme-input: oklch(31% 0.01 260);
-    --theme-primary: oklch(74% 0.145 294);
-    --theme-primary-foreground: oklch(18% 0.04 292);
-    --theme-primary-strong: oklch(81% 0.125 294);
-    --theme-primary-soft: oklch(26% 0.045 292);
+    --theme-background: var(--color-zinc-950);
+    --theme-foreground: var(--color-zinc-50);
+    --theme-card: oklch(17% 0.005 286);
+    --theme-card-foreground: var(--color-zinc-100);
+    --theme-popover: oklch(19% 0.005 286);
+    --theme-popover-foreground: var(--color-zinc-100);
+    --theme-muted: var(--color-zinc-900);
+    --theme-muted-foreground: var(--color-zinc-400);
+    --theme-border: oklch(25% 0.006 286);
+    --theme-input: oklch(31% 0.008 286);
+    --theme-primary: var(--color-violet-400);
+    --theme-primary-foreground: var(--color-zinc-950);
+    --theme-primary-strong: var(--color-violet-300);
+    --theme-primary-soft: oklch(24% 0.055 293);
+    --theme-ring: var(--color-violet-400);
+    --theme-destructive: var(--color-red-400);
+    --theme-success: var(--color-emerald-400);
+    --theme-warning: var(--color-amber-400);
+    --theme-shadow-popover: 0 4px 16px oklch(0% 0 0 / 32%);
   }
 
   body { @apply bg-background font-sans text-foreground antialiased; }
@@ -66,32 +87,46 @@
 
 @layer components {
   .icon-control {
-    @apply inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full active:scale-95 text-muted-foreground transition-colors duration-150 hover:bg-muted hover:text-foreground data-open:bg-primary-soft data-open:text-primary-strong;
+    @apply inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-[color,background-color,scale] duration-150 ease-out hover:bg-muted hover:text-foreground active:scale-95 data-open:bg-muted data-open:text-foreground;
+  }
+
+  .popup-surface, .dialog-surface {
+    @apply rounded-lg border bg-popover text-popover-foreground shadow-popover;
   }
 
   .popup-surface {
-    @apply z-50 rounded-lg border bg-popover text-foreground shadow-sm transition-[opacity,scale] duration-150 data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0;
+    @apply z-50 transition-[opacity,scale] data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0;
+    transition-duration: var(--duration-fast);
+    transition-timing-function: var(--ease-out-quart);
     transform-origin: var(--transform-origin);
+  }
+
+  /* AI modified: native dialogs leave the top layer after the fade completes. */
+  .dialog-surface, .dialog-surface::backdrop {
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: var(--duration-normal);
+    transition-timing-function: var(--ease-out-quart);
+    transition-behavior: allow-discrete;
+  }
+
+  .dialog-surface::backdrop {
+    background: oklch(0% 0 0 / 40%);
+  }
+
+  .dialog-surface:not([open]), .dialog-surface:not([open])::backdrop { opacity: 0; }
+  .dialog-surface:not([open]) { transform: translateY(6px) scale(0.97); }
+
+  @starting-style {
+    .dialog-surface[open], .dialog-surface[open]::backdrop { opacity: 0; }
+    .dialog-surface[open] { transform: translateY(6px) scale(0.97); }
   }
 }
 
-.canvas-atmosphere {
-  background: radial-gradient(ellipse 65% 60% at 50% 0%, var(--canvas-glow), transparent);
-}
-
-.canvas-atmosphere::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, color-mix(in srgb, var(--theme-muted-foreground) 18%, transparent) 0.8px, transparent 1px) center top / 18px 18px;
-  mask-image: radial-gradient(ellipse 50% 55% at 50% 0%, black, transparent);
-}
-
-.page-enter-active, .page-leave-active { transition: opacity 150ms ease, transform 150ms ease; }
-.page-enter-from { opacity: 0; transform: translateY(4px); }
-.page-leave-to { opacity: 0; transform: translateY(-4px); }
+.page-enter-active, .page-leave-active { transition: opacity 120ms ease-out, transform 120ms ease-out; }
+.page-enter-from { opacity: 0; transform: translateY(3px); }
+.page-leave-to { opacity: 0; transform: translateY(-3px); }
 
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+  *, ::before, ::after, ::backdrop { transition-duration: 0s !important; animation-duration: 0s !important; }
   .page-enter-from, .page-leave-to { transform: none; }
 }

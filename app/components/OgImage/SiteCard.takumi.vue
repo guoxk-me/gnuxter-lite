@@ -3,7 +3,7 @@ defineProps<{ title: string, description?: string, eyebrow: string, domain: stri
 </script>
 
 <template>
-  <div style="display: flex; flex-direction: column; justify-content: space-between; font-family: 'Noto Sans SC', sans-serif; width: 1200px; height: 630px; padding: 64px; background-color: #0e0e11; background-image: radial-gradient(ellipse at 88% 12%, rgba(167, 139, 250, 0.22), transparent 52%); color: #f4f4f6;">
+  <div style="display: flex; flex-direction: column; justify-content: space-between; font-family: 'Noto Sans SC', sans-serif; width: 1200px; height: 630px; padding: 64px; border-top: 4px solid #8e51ff; background-color: #09090b; color: #f4f4f6;">
     <div style="display: flex; align-items: center; gap: 14px; font-size: 24px;">
       <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
         <rect x="1" y="1" width="62" height="62" rx="16" fill="#201d30" stroke="#51465f" />

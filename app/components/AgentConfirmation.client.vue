@@ -19,15 +19,15 @@ function answer(event: MouseEvent, approved: boolean) {
 </script>
 
 <template>
-  <dialog ref="dialog" class="popup-surface m-auto w-[calc(100vw-2rem)] max-w-xs rounded-2xl p-5 shadow-lg backdrop:bg-black/40 backdrop:backdrop-blur-xs" aria-labelledby="agent-title" aria-describedby="agent-question" @cancel="question?.answer(false)">
+  <dialog ref="dialog" class="dialog-surface m-auto w-[calc(100vw-2rem)] max-w-xs p-5" aria-labelledby="agent-title" aria-describedby="agent-question" @cancel="question?.answer(false)">
     <h2 id="agent-title" class="mb-2 flex items-center gap-2 font-medium">
-      <Icon name="lucide:shield-check" aria-hidden="true" class="text-primary" />
+      <Icon name="lucide:shield-check" class="size-4 text-primary" aria-hidden="true" />
       {{ t('agent.title') }}
     </h2>
     <p id="agent-question" class="mb-5 text-sm text-muted-foreground">
       {{ t('agent.question', { action: question?.message }) }}
     </p>
-    <div class="flex justify-end gap-3">
+    <div class="flex justify-end gap-2">
       <UiButton autofocus variant="outline" size="sm" @click="answer($event, false)">
         {{ t('agent.cancel') }}
       </UiButton>

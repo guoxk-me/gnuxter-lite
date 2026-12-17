@@ -9,6 +9,9 @@ const props = withDefaults(defineProps<{
 }>(), { side: 'top', align: 'center' })
 const emit = defineEmits<{ select: [choice: Choice] }>()
 
+// AI modified: hide the hint while the menu occupies the same space.
+const isOpen = shallowRef(false)
+
 // Only configured options can change the current preference.
 function choosePreference(code: string | null) {
   const choice = props.options.find(option => option.code === code)
@@ -18,15 +21,17 @@ function choosePreference(code: string | null) {
 </script>
 
 <template>
-  <SdkMenu>
-    <SdkMenuTrigger class="icon-control" :aria-label="label" :title="label">
-      <Icon :name="icon" class="size-[1.15rem]" aria-hidden="true" />
-    </SdkMenuTrigger>
+  <SdkMenu v-model:open="isOpen">
+    <UiTooltip v-slot="{ triggerProps }" :label="label" :disabled="isOpen">
+      <SdkMenuTrigger v-bind="triggerProps" class="icon-control" :aria-label="label">
+        <Icon :name="icon" class="size-4" aria-hidden="true" />
+      </SdkMenuTrigger>
+    </UiTooltip>
     <SdkMenuContent :side="props.side" :align="props.align" :side-offset="8" class="popup-surface min-w-36 p-1">
       <SdkMenuRadioGroup :value="selected" :aria-label="label" @update:value="choosePreference">
         <SdkMenuRadioItem
           v-for="option in options" :key="option.code" :value="option.code" :label="option.label" close-on-select
-          class="flex min-h-8 cursor-pointer items-center gap-2 rounded-md px-2.5 text-sm data-highlighted:bg-primary-soft data-highlighted:text-primary-strong"
+          class="flex min-h-8 cursor-pointer items-center gap-2 rounded-md px-2.5 text-sm transition-colors duration-100 data-highlighted:bg-muted data-highlighted:text-foreground"
         >
           <Icon v-if="option.icon" :name="option.icon" aria-hidden="true" />
           {{ option.label }}
