@@ -22,6 +22,7 @@ pageview:
   loading: Loading visit count
   unavailable: Visit count unavailable
 hi:
+  shareLabel: Share link
   copyLink: Copy link
   copied: Copied
   copiedToast: Share link copied

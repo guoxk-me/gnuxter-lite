@@ -59,6 +59,7 @@ pnpm dev
 | `pnpm test:unit --run` | 单次运行单元测试 |
 | `pnpm test:nuxt --run` | 单次运行 Nuxt 运行时组件测试 |
 | `pnpm test:e2e --run` | 单次运行端到端测试 |
+| `NUXT_APP_BASE_URL=/starter/ pnpm test:e2e --run` | 在子目录下验证问候页、分享图和站点发现文件 |
 | `pnpm test:coverage` | 单次运行全部测试并生成覆盖率报告，日常测试默认关闭覆盖率 |
 
 ## 目录结构
@@ -82,11 +83,15 @@ pnpm dev
 │   └── app.vue                # 应用根组件
 ├── i18n/
 │   ├── i18n.config.ts         # vue-i18n 配置
+│   ├── locale-detector.ts     # 分享图使用站点默认语言
 │   └── locales/               # zh.yaml / en.yaml 语言文件
 ├── public/                    # 静态资源
 │   └── offline.htm            # PWA 离线重连页
-├── server/api/health.get.ts   # 状态、进程运行时长与时间戳
-├── server/api/pageview.get.ts # Nitro 进程内访问计数
+├── server/
+│   ├── api/health.get.ts      # 状态、进程运行时长与时间戳
+│   ├── api/pageview.get.ts    # Nitro 进程内访问计数
+│   ├── plugins/visitor-route.ts # 保留访客名中的 .md 后缀
+│   └── routes/_og/greeting.png.get.ts # 站内换名后解析签名分享图
 ├── shared/                    # 前后端共享类型与工具函数
 ├── test/
 │   ├── unit/                  # 纯 Node 单元测试
@@ -113,6 +118,8 @@ pnpm dev
 PWA 通过 HTTPS 或 localhost 上的**生产构建**验证。首次在线打开后，浏览器缓存前端静态资源，离线打开首页或问候页会显示重连页，恢复网络后可返回原地址。支持安装的浏览器会在底部导航显示安装按钮。访问统计与 OG 图片需要网络。
 
 部署在子目录时，在构建和运行环境中设置相同的 `NUXT_APP_BASE_URL`，例如 `/starter/`。生成的 PWA 从该目录启动，并使用该目录内的离线页。
+
+子目录部署由宿主站点维护根目录的 `/robots.txt`。应用只发布本目录的 `sitemap.xml` 和 `llms.txt`，请在宿主站点的抓取规则中排除 `/starter/api/health` 和 `/starter/api/pageview`，并将站点地图指向 `https://你的域名/starter/sitemap.xml`。
 
 ## 模板自定义建议
 

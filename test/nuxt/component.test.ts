@@ -78,26 +78,49 @@ describe('minimal starter', () => {
     form.unmount()
   })
 
-  it('greets the route name, switches names, clears history, and copies the share link', async () => {
+  it('switches the greeting and remembers the previous name after submit', async () => {
+    vi.stubGlobal('defineOgImage', vi.fn())
+    const router = useRouter()
+    const user = useUserStore()
+    const page = await mountSuspended(GreetingPage, { route: '/hi/Nuxt' })
+    try {
+      user.clearOtherNames()
+      const field = page.get<HTMLInputElement>('form input')
+      const submit = page.get('form > button[type="submit"]')
+      expect(submit.text()).toBe('切换')
+      expect(submit.attributes('disabled')).toBeDefined()
+      await field.setValue('Nuxt')
+      expect(submit.attributes('disabled')).toBeDefined()
+      await field.setValue(' A/B ')
+      expect(submit.attributes('disabled')).toBeUndefined()
+
+      // AI modified: exercise the real navigation and the watcher that updates history.
+      await page.get('form').trigger('submit')
+      await vi.waitFor(() => expect(router.currentRoute.value.fullPath).toBe('/hi/A%2FB'))
+      await vi.waitFor(() => expect(page.get('h1').text()).toBe('你好，A/B'))
+      expect(user.savedName).toBe('A/B')
+      expect(user.otherNames).toEqual(['Nuxt'])
+      expect(page.get('nav a').attributes('href')).toBe('/hi/Nuxt')
+      expect(field.element.value).toBe('')
+      expect(submit.attributes('disabled')).toBeDefined()
+    }
+    finally {
+      page.unmount()
+    }
+  })
+
+  it('clears history and selects the share link if clipboard access fails', async () => {
     // OG auto-imports are server-only in the component test environment.
     vi.stubGlobal('defineOgImage', vi.fn())
     useUserStore().setNewName('Vue')
-    const page = await mountSuspended(GreetingPage, { route: '/hi/Nuxt' })
+    const page = await mountSuspended(GreetingPage, { route: '/hi/Nuxt', attachTo: document.body })
     expect(page.get('h1').text()).toBe('你好，Nuxt')
     // AI modified: sharing stays in the header and the address is only shown for manual copying.
     const copyLink = page.get('header button[data-agent-confirm]')
     expect(copyLink.text()).toBe('复制链接')
     expect(page.text()).not.toContain('/hi/Nuxt')
-    expect(page.text()).not.toContain(window.location.href)
+    expect(page.find('input[readonly]').exists()).toBe(false)
     expect(page.get('form + nav a').attributes('href')).toBe('/hi/Vue')
-
-    const switchSubmit = page.get('form > button[type="submit"]')
-    expect(switchSubmit.text()).toBe('切换')
-    expect(switchSubmit.attributes('disabled')).toBeDefined()
-    await page.get('form input').setValue('Nuxt')
-    expect(switchSubmit.attributes('disabled')).toBeDefined()
-    await page.get('form input').setValue('Vite')
-    expect(switchSubmit.attributes('disabled')).toBeUndefined()
 
     const notifications = await mountSuspended(UiToaster, { attachTo: document.body })
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
@@ -106,7 +129,7 @@ describe('minimal starter', () => {
       expect(writeText).toHaveBeenCalledWith(window.location.href)
       await vi.waitFor(() => expect(document.querySelector('[data-slot="toast-title"]')?.textContent).toBe('分享链接已复制'))
       expect(copyLink.text()).toBe('已复制')
-      expect(page.text()).not.toContain(window.location.href)
+      expect(page.find('input[readonly]').exists()).toBe(false)
       expect(document.querySelector('[data-slot="toast"] .text-success')).toBeTruthy()
       document.querySelector<HTMLButtonElement>('button[aria-label="关闭提示"]')!.click()
       await vi.waitFor(() => expect(document.querySelector('[data-slot="toast-title"]')).toBeNull())
@@ -114,9 +137,12 @@ describe('minimal starter', () => {
       await copyLink.trigger('click')
       await vi.waitFor(() => expect(document.querySelector('[data-slot="toast-title"]')?.textContent).toBe('复制失败，请手动复制链接'))
       expect(document.querySelector('[data-slot="toast"] .text-destructive')).toBeTruthy()
-      expect(page.text()).toContain(window.location.href)
+      const link = page.get<HTMLInputElement>('input[readonly][aria-label="分享链接"]').element
+      expect(link.value).toBe(window.location.href)
+      expect(document.activeElement).toBe(link)
+      expect([link.selectionStart, link.selectionEnd]).toEqual([0, link.value.length])
       await copyLink.trigger('click')
-      await vi.waitFor(() => expect(page.text()).not.toContain(window.location.href))
+      await vi.waitFor(() => expect(page.find('input[readonly]').exists()).toBe(false))
 
       const clearHistory = page.findAll('button').find(button => button.text() === '清空')
       expect(clearHistory).toBeDefined()

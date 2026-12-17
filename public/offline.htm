@@ -35,12 +35,12 @@
     h1 { margin: 16px 0; font-size: 24px; font-weight: 500; }
     h1::after { content: ""; display: block; width: 32px; height: 1px; margin: 16px auto 0; background: var(--line); }
     p { margin: 0; font-size: 14px; color: var(--muted); }
-    a { display: inline-block; margin-top: 24px; padding: 0 12px; border-radius: 6px; background: var(--primary); color: var(--on-primary); font: 500 14px/32px system-ui; text-decoration: none; }
-    a:hover { background: var(--hover); }
-    a:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    button { margin-top: 24px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--primary); color: var(--on-primary); font: 500 14px/32px system-ui; cursor: pointer; }
+    button:hover { background: var(--hover); }
+    button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
     @media (prefers-reduced-motion: no-preference) {
-      a { transition: background-color 150ms, scale 150ms; }
-      a:active { scale: 0.98; }
+      button { transition: background-color 150ms, scale 150ms; }
+      button:active { scale: 0.98; }
     }
   </style>
 </head>
@@ -53,6 +53,7 @@
   </svg>
   <h1>当前处于离线状态</h1>
   <p>连接网络后即可继续访问。</p>
-  <a href="">重新连接</a>
+  <!-- AI modified: reloading the failed navigation preserves its query and fragment. -->
+  <button type="button" onclick="window.location.reload()">重新连接</button>
 </main></body>
 </html>

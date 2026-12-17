@@ -10,6 +10,7 @@ const { t } = useI18n()
 const { $starterInfo } = useNuxtApp()
 const copied = shallowRef(false)
 const manualShareUrl = shallowRef('')
+const shareField = useTemplateRef<HTMLInputElement>('shareField')
 const { start: resetCopied } = useTimeoutFn(() => {
   copied.value = false
 }, 1500, { immediate: false })
@@ -35,11 +36,17 @@ useSeoMeta({
   title: () => t('hi.greeting', { name: name.value }),
 })
 
-defineOgImage('SiteCard', {
-  title: () => t('hi.greeting', { name: name.value }),
-  description: () => t('hi.description'),
+// AI modified: keep reserved URL characters in the card text, outside the signed render path.
+const card = {
+  title: t('hi.greeting', { name: name.value }),
+  description: t('hi.description'),
   eyebrow: $starterInfo.name,
   domain: $starterInfo.domain,
+}
+defineOgImage('SiteCard', card, {
+  url: import.meta.server
+    ? getOgImagePath('/hi', { component: 'SiteCard', props: card }).path
+    : `/_og/greeting.png?name=${encodeURIComponent(name.value)}`,
 })
 
 function switchVisitor() {
@@ -85,6 +92,10 @@ async function shareGreeting() {
       return
     copied.value = false
     manualShareUrl.value = shareUrl
+    // AI modified: select the rendered address so keyboard users can copy it immediately.
+    await nextTick()
+    shareField.value?.focus()
+    shareField.value?.select()
     toast.error(t('hi.copyFailed'))
   }
 }
@@ -136,8 +147,9 @@ async function shareGreeting() {
       </button>
     </nav>
 
-    <p v-if="manualShareUrl" class="mt-3.5 font-mono text-xs text-muted-foreground wrap-anywhere select-all">
-      {{ manualShareUrl }}
-    </p>
+    <input
+      v-if="manualShareUrl" ref="shareField" :value="manualShareUrl" readonly :aria-label="t('hi.shareLabel')"
+      class="mt-3.5 h-9 w-full rounded-md border border-input bg-background px-3 font-mono text-xs text-muted-foreground"
+    >
   </section>
 </template>

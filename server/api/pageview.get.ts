@@ -1,7 +1,8 @@
 import type { PageViewData } from '~~/shared/types/pageview'
+import process from 'node:process'
 
-// Each Nitro process counts visits from its own start time.
-const startAt = Date.now()
+// AI modified: this handler can load long after the process starts.
+const startAt = Date.now() - Math.floor(process.uptime() * 1000)
 let visits = 0
 
 export default defineEventHandler((event): PageViewData => {

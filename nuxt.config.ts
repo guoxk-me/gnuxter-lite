@@ -2,6 +2,8 @@ import process from 'node:process'
 import tailwindcss from '@tailwindcss/vite'
 
 const siteName = process.env.NUXT_PUBLIC_SITE_NAME || 'gnuxter-lite'
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+const baseURL = process.env.NUXT_APP_BASE_URL || '/'
 const description = '轻量、克制的 Nuxt 4 起始模板'
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -43,12 +45,14 @@ export default defineNuxtConfig({
     },
   },
   site: {
-    url: process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+    url: siteUrl,
     name: siteName,
     description,
     defaultLocale: 'zh-CN',
   },
   robots: {
+    // AI modified: only the origin root can publish crawler rules.
+    robotsTxt: baseURL === '/',
     disallow: ['/api/health', '/api/pageview'],
   },
   seo: {
@@ -65,6 +69,20 @@ export default defineNuxtConfig({
   },
   // This SSR template publishes its live catalog without a prerendered full-text export.
   aiReady: { llmsFullTxt: false },
+  hooks: {
+    'ai-ready:llms-txt': function ({ sections }) {
+      // AI modified: the default resources section assumes a local robots.txt.
+      if (baseURL === '/')
+        return
+      const resources = sections?.find(section => section.title === 'LLM Resources')
+      if (resources) {
+        resources.title = 'Site resources'
+        resources.links = [
+          { title: 'sitemap.xml', href: new URL(`${baseURL.replace(/\/$/, '')}/sitemap.xml`, siteUrl).href },
+        ]
+      }
+    },
+  },
   skewProtection: { serviceWorker: false },
   pwa: {
     registerType: 'prompt',
@@ -172,6 +190,8 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    // AI modified: Nitro renders share cards with the same locale as a direct visit.
+    experimental: { localeDetector: './locale-detector.ts' },
     strategy: 'no_prefix',
     defaultLocale: 'zh',
     langDir: 'locales',
