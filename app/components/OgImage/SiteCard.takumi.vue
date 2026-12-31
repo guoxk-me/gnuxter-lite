@@ -5,11 +5,8 @@ defineProps<{ title: string, description?: string, eyebrow: string, domain: stri
 <template>
   <div style="display: flex; flex-direction: column; justify-content: space-between; font-family: 'Noto Sans SC', sans-serif; width: 1200px; height: 630px; padding: 64px; border-top: 4px solid #8e51ff; background-color: #09090b; color: #f4f4f6;">
     <div style="display: flex; align-items: center; gap: 14px; font-size: 24px;">
-      <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        <rect x="1" y="1" width="62" height="62" rx="16" fill="#201d30" stroke="#51465f" />
-        <path d="M12 29 51 14 39 49 29 38 23 44 22 34Z" fill="#f4f4f6" />
-        <path d="m22 34 23-16-16 20-6 6Z" fill="#a78bfa" />
-      </svg>
+      <!-- AI modified: keep share cards in sync with the app icon. -->
+      <img src="/icon.png" width="42" height="42" alt="">
       {{ eyebrow }}
     </div>
     <div style="display: flex; flex-direction: column; gap: 16px;">
